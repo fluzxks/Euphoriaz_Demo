@@ -6,6 +6,28 @@
 
 La demo ejecuta la misma interfaz y los mismos flujos del proyecto original en un entorno local con PostgreSQL de pruebas. Este repositorio es el caso de estudio del proyecto. El código de la aplicación, la configuración de despliegue y los datos operativos se mantienen en el repositorio privado.
 
+## El panel en acción
+
+Las capturas muestran el panel original con un pedido, un comprobante y un abono ficticios.
+
+### 1. Priorizar lo que requiere revisión
+
+La bandeja agrupa pedidos por etapa. El vendedor puede filtrar y abrir el comprobante asociado sin salir del pedido.
+
+![Bandeja del panel de Euphoriaz con un pedido ficticio pendiente de revisión](docs/panel/01-bandeja.webp)
+
+### 2. Separar la recepción del comprobante y la confirmación del pago
+
+El visor muestra el archivo que adjuntó el cliente. Después de contrastarlo con la cuenta receptora, el vendedor confirma el abono por separado. A partir de ahí, puede avanzar el pedido hasta la entrega.
+
+![Visor administrativo con un comprobante de transferencia ficticio](docs/panel/02-comprobante.webp)
+
+### 3. Comprobar el efecto en las métricas
+
+Esta vista muestra cómo se refleja la confirmación en ventas, unidades y ticket promedio. En el ejemplo, el panel registra una venta de prendas por $21.950 CLP.
+
+![Estadísticas del panel original tras confirmar un abono ficticio](docs/panel/03-estadisticas.webp)
+
 ## Qué construí
 
 | Área | Qué se puede recorrer |
@@ -95,6 +117,25 @@ stateDiagram-v2
 ```
 
 ## Operación desde el panel
+
+```mermaid
+flowchart LR
+    A["Panel de administración"]
+    A --> O["Pedidos y cobros"]
+    A --> C["Catálogo y contenido"]
+    A --> M["Promociones y comunicación"]
+    A --> G["Datos y acceso"]
+    O --> P["Pedidos · filtrar, exportar, revisar comprobantes y avanzar estados"]
+    O --> T["Transferencias · ordenar cuentas y consultar abonos"]
+    C --> I["Productos · fichas, fotos, variantes, precios y stock"]
+    C --> D["Inicio y drop · portada y programación"]
+    C --> R["Carruseles y categorías · selección y orden"]
+    C --> N["Nosotros · textos y fotografías"]
+    M --> U["Descuentos · códigos, vigencia, límites y despacho gratis"]
+    M --> E["Campañas · composición, vista previa e historial"]
+    G --> S["Estadísticas · ventas, demanda, audiencia y exportaciones"]
+    G --> L["Seguridad · segundo factor, llaves y recuperación"]
+```
 
 | Módulo | Responsabilidad |
 | --- | --- |
